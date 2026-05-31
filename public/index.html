@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Корочки.есть</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Корочки.есть</h1>
+    <p>Запись на онлайн-курсы дополнительного образования</p>
+    <button id="logoutBtn" class="hide" onclick="logout()">Выйти</button>
+  </header>
+
+  <main>
+    <section class="slider">
+      <button onclick="prevSlide()">‹</button>
+      <img id="slide" src="https://placehold.co/800x300?text=Course+1" alt="Слайдер">
+      <button onclick="nextSlide()">›</button>
+    </section>
+
+    <section id="loginPage" class="card">
+      <h2>Авторизация</h2>
+      <input id="loginLogin" placeholder="Логин">
+      <input id="loginPassword" type="password" placeholder="Пароль">
+      <button onclick="login()">Войти</button>
+      <p id="loginMsg" class="msg"></p>
+      <a onclick="showPage('registerPage')">Еще не зарегистрированы? Регистрация</a>
+    </section>
+
+    <section id="registerPage" class="card hide">
+      <h2>Регистрация</h2>
+      <input id="regLogin" placeholder="Логин">
+      <input id="regPassword" type="password" placeholder="Пароль">
+      <input id="regFio" placeholder="ФИО">
+      <input id="regPhone" placeholder="8(XXX)XXX-XX-XX">
+      <input id="regEmail" placeholder="Email">
+      <button onclick="register()">Зарегистрироваться</button>
+      <p id="regMsg" class="msg"></p>
+      <a onclick="showPage('loginPage')">Уже есть аккаунт? Войти</a>
+    </section>
+
+    <section id="userPage" class="hide">
+      <div class="card">
+        <h2>Новая заявка</h2>
+        <select id="course">
+          <option value="">Выберите курс</option>
+          <option>Основы алгоритмизации и программирования</option>
+          <option>Основы веб-дизайна</option>
+          <option>Основы проектирования баз данных</option>
+        </select>
+        <input id="startDate" placeholder="ДД.ММ.ГГГГ">
+        <select id="payment">
+          <option value="">Способ оплаты</option>
+          <option>Наличными</option>
+          <option>Переводом по номеру телефона</option>
+        </select>
+        <button onclick="createRequest()">Отправить</button>
+        <p id="requestMsg" class="msg"></p>
+      </div>
+
+      <div class="card">
+        <h2>Мои заявки</h2>
+        <div id="myRequests"></div>
+      </div>
+    </section>
+
+    <section id="adminPage" class="card hide">
+      <h2>Панель администратора</h2>
+      <input id="adminSearch" oninput="loadAdminRequests()" placeholder="Фильтр по ФИО или курсу">
+      <div id="adminRequests"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
